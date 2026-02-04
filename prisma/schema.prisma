@@ -1,0 +1,27 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Employee {
+  id                   String   @id @default(cuid())
+  nama                 String
+  gelarDepan           String?
+  gelarBelakang        String?
+  nip                  String   @unique
+  tempatLahir          String
+  tmtCpns              String?
+  pangkatGolongan      String?
+  jabatanFungsional    String?
+  tmtPangkatGolongan   String?
+  tmtJabatanFungsional String?
+  pendidikanTerakhir   String?
+  tahunLulus           String?
+  
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
